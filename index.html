@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>星晶编年史 - Star Crystal Chronicles</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-shell">
+      <!-- Top HUD bar -->
+      <div id="top-bar" class="hidden">
+        <span id="location-label">风语村</span>
+        <div id="top-actions">
+          <button id="btn-sound" class="mini-btn" title="音效开关">♪ 开</button>
+          <button id="btn-menu" class="mini-btn">菜单</button>
+        </div>
+      </div>
+
+      <!-- Main Viewport -->
+      <div id="viewport">
+        <canvas id="game-canvas" width="480" height="320"></canvas>
+
+        <!-- Title Screen Overlay -->
+        <div id="title-screen" class="overlay">
+          <div class="title-bg-stars"></div>
+          <div class="title-content">
+            <div class="crystal-emblem">
+              <div class="crystal-gem"></div>
+            </div>
+            <h1 class="game-title">星晶编年史</h1>
+            <p class="game-subtitle">STAR CRYSTAL CHRONICLES</p>
+            <div class="title-menu ff-box">
+              <button class="menu-item active" data-action="new-game">新游戏</button>
+              <button class="menu-item" data-action="continue-game" id="btn-continue" disabled>继续冒险</button>
+            </div>
+            <p class="title-hint">方向键/WASD 移动 · Enter/Z 确认 · Esc/X 菜单</p>
+          </div>
+        </div>
+
+        <!-- Fade Overlay -->
+        <div id="fade-overlay"></div>
+
+        <!-- Dialogue Box -->
+        <div id="dialogue-box" class="ff-box hidden">
+          <div id="dialogue-speaker" class="speaker-tag hidden"></div>
+          <div id="dialogue-text"></div>
+          <div class="dialogue-next">▼</div>
+        </div>
+
+        <!-- Choice Box (Yes/No or Shop) -->
+        <div id="choice-box" class="ff-box hidden"></div>
+
+        <!-- Battle UI Overlay -->
+        <div id="battle-ui" class="hidden">
+          <div id="battle-turn-order" class="ff-box"></div>
+          <div id="battle-message" class="ff-box hidden"></div>
+
+          <div id="battle-bottom">
+            <div id="battle-party" class="ff-box"></div>
+            <div id="battle-command" class="ff-box hidden"></div>
+            <div id="battle-submenu" class="ff-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Camp Menu Overlay -->
+        <div id="camp-menu" class="overlay hidden">
+          <div id="camp-layout">
+            <div id="camp-nav" class="ff-box">
+              <button class="menu-item" data-tab="status">状态</button>
+              <button class="menu-item" data-tab="items">道具</button>
+              <button class="menu-item" data-tab="equip">装备</button>
+              <button class="menu-item" data-tab="magic">魔法</button>
+              <button class="menu-item" data-tab="save">存档</button>
+              <button class="menu-item" data-tab="close">返回</button>
+            </div>
+            <div id="camp-content" class="ff-box"></div>
+          </div>
+          <div id="camp-info" class="ff-box"></div>
+        </div>
+
+        <!-- Shop Overlay -->
+        <div id="shop-ui" class="overlay hidden">
+          <div id="shop-layout">
+            <div id="shop-header" class="ff-box">
+              <span id="shop-title">风语村道具屋</span>
+              <span id="shop-gold">金币: 0 G</span>
+            </div>
+            <div id="shop-body">
+              <div id="shop-list" class="ff-box"></div>
+              <div id="shop-detail" class="ff-box"></div>
+            </div>
+            <div id="shop-footer" class="ff-box">
+              <button class="mini-btn" id="shop-buy-tab">购买</button>
+              <button class="mini-btn" id="shop-sell-tab">出售</button>
+              <button class="mini-btn" id="shop-close">离开</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div id="toast" class="hidden"></div>
+
+        <!-- Ending / Game Over Overlay -->
+        <div id="end-screen" class="overlay hidden">
+          <div class="ff-box end-box">
+            <h2 id="end-title">序章完成！</h2>
+            <p id="end-desc"></p>
+            <div class="end-actions">
+              <button class="menu-item" id="btn-end-restart">返回标题</button>
+              <button class="menu-item" id="btn-end-continue">继续探索</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Virtual Touch Controls (usable on mobile & mouse) -->
+      <div id="touch-controls">
+        <div id="dpad">
+          <button class="dpad-btn" data-dir="up" aria-label="上">▲</button>
+          <div class="dpad-mid">
+            <button class="dpad-btn" data-dir="left" aria-label="左">◀</button>
+            <div class="dpad-center"></div>
+            <button class="dpad-btn" data-dir="right" aria-label="右">▶</button>
+          </div>
+          <button class="dpad-btn" data-dir="down" aria-label="下">▼</button>
+        </div>
+        <div id="action-pads">
+          <button class="act-btn act-b" id="touch-b">B</button>
+          <button class="act-btn act-a" id="touch-a">A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

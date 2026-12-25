@@ -1,0 +1,10 @@
+{
+  "appId": "com.starcrystal.chronicles",
+  "appName": "星晶编年史",
+  "webDir": "www",
+  "backgroundColor": "#070912",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#070912"
+  }
+}

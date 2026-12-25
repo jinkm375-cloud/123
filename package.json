@@ -1,0 +1,18 @@
+{
+  "name": "star-crystal-chronicles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "星晶编年史 - 经典回合制 JRPG",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npm run prepare:www && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
